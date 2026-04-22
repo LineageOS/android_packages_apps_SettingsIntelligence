@@ -23,6 +23,6 @@
     <string name="physical_keyboard_title" msgid="3955072245281785000">"Fyzická klávesnice"</string>
     <string name="add_virtual_keyboard" msgid="542703692821933851">"Spravovat klávesnice"</string>
     <string name="app_name_settings_intelligence" msgid="8701735500346011661">"Návrhy nastavení"</string>
-    <string name="search_clear_history" msgid="6232116698940067519">"Vymazání historie"</string>
+    <string name="search_clear_history" msgid="6232116698940067519">"Vymazat historii"</string>
     <string name="search_no_results" msgid="6855095945475439835">"Žádné výsledky"</string>
 </resources>
