@@ -120,6 +120,11 @@ public class PreIndexDataCollector {
                     context, packageName, uriForRawData,
                     SearchIndexablesContract.INDEXABLES_RAW_COLUMNS));
 
+            final Uri uriForDynamicRawData = buildUriForDynamicRawData(authority);
+            mIndexData.addDataToUpdate(authority, getIndexablesForRawDataUri(
+                    context, packageName, uriForDynamicRawData,
+                    SearchIndexablesContract.INDEXABLES_RAW_COLUMNS));
+
             final Uri uriForSiteMap = buildUriForSiteMap(authority);
             mIndexData.addSiteMapPairs(getSiteMapFromProvider(context, uriForSiteMap));
         } catch (PackageManager.NameNotFoundException e) {
@@ -204,6 +209,11 @@ public class PreIndexDataCollector {
     private Uri buildUriForNonIndexableKeys(String authority) {
         return Uri.parse("content://" + authority + "/" +
                 SearchIndexablesContract.NON_INDEXABLES_KEYS_PATH);
+    }
+
+    private Uri buildUriForDynamicRawData(String authority) {
+        return Uri.parse("content://" + authority + "/" +
+                SearchIndexablesContract.DYNAMIC_INDEXABLES_RAW_PATH);
     }
 
     @VisibleForTesting
