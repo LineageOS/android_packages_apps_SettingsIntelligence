@@ -54,3 +54,20 @@ android_app {
     static_libs: ["SettingsIntelligence-core"],
     resource_dirs: [],
 }
+
+android_test {
+    name: "SettingsIntelligenceUnitTests",
+    srcs: [
+        "tests/unit/src/**/*.java",
+    ],
+    static_libs: [
+        "androidx.test.core",
+        "androidx.test.runner",
+        "androidx.test.ext.junit",
+        "truth",
+        "SettingsIntelligence-core",
+    ],
+    platform_apis: true,
+    certificate: "platform",
+    test_suites: ["device-tests"],
+}
