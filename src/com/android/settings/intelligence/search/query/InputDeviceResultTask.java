@@ -32,6 +32,7 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
 
+import com.android.settings.flags.Flags;
 import com.android.settings.intelligence.R;
 import com.android.settings.intelligence.nano.SettingsIntelligenceLogProto;
 import com.android.settings.intelligence.search.ResultPayload;
@@ -47,6 +48,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+@Deprecated
 public class InputDeviceResultTask extends SearchQueryTask.QueryWorker {
 
     private static final String TAG = "InputResultFutureTask";
@@ -89,6 +91,11 @@ public class InputDeviceResultTask extends SearchQueryTask.QueryWorker {
 
     @Override
     protected List<? extends SearchResult> query() {
+        if (Flags.enableInputDeviceIndexablesProvider()) {
+            Log.d(TAG, "InputDeviceIndexablesProvider enabled, skipping InputDeviceResultTask");
+            return Collections.emptyList();
+        }
+
         long startTime = System.currentTimeMillis();
         final List<SearchResult> results = new ArrayList<>();
         results.addAll(buildPhysicalKeyboardSearchResults());
