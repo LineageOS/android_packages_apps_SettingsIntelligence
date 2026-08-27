@@ -26,6 +26,7 @@ android_library {
     ],
 
     static_libs: [
+        "aconfig_settings_flags_lib",
         "androidx.legacy_legacy-support-v4",
         "androidx.legacy_legacy-support-v13",
         "androidx.appcompat_appcompat",
