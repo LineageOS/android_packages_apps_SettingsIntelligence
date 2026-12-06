@@ -49,7 +49,7 @@ public class IndexData {
     public final String childClassName;
     public final String screenTitle;
     public final int iconResId;
-    public final String spaceDelimitedKeywords;
+    public final String normalizedKeywords;
     public final String intentAction;
     public final String intentTargetPackage;
     public final String intentTargetClass;
@@ -66,7 +66,7 @@ public class IndexData {
     private static final String HYPHEN = "-";
     private static final String SPACE = " ";
     // Regex matching a comma, and any number of subsequent white spaces.
-    private static final String LIST_DELIMITERS = "[,]\\s*";
+    private static final String LIST_DELIMITERS = "[,、，]\\s*";
 
     private static final Pattern REMOVE_DIACRITICALS_PATTERN
             = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
@@ -75,20 +75,22 @@ public class IndexData {
         locale = Locale.getDefault().toString();
         updatedTitle = normalizeHyphen(builder.mTitle);
         updatedSummaryOn = normalizeHyphen(builder.mSummaryOn);
+        final String spaceDelimitedKeywords = normalizeKeywords(builder.mKeywords);
         if (Locale.JAPAN.toString().equalsIgnoreCase(locale)) {
             // Special case for JP. Convert charset to the same type for indexing purpose.
             normalizedTitle = normalizeJapaneseString(builder.mTitle);
             normalizedSummaryOn = normalizeJapaneseString(builder.mSummaryOn);
+            normalizedKeywords = normalizeJapaneseString(spaceDelimitedKeywords);
         } else {
             normalizedTitle = normalizeString(builder.mTitle);
             normalizedSummaryOn = normalizeString(builder.mSummaryOn);
+            normalizedKeywords = normalizeString(spaceDelimitedKeywords);
         }
         entries = builder.mEntries;
         className = builder.mClassName;
         childClassName = builder.mChildClassName;
         screenTitle = builder.mScreenTitle;
         iconResId = builder.mIconResId;
-        spaceDelimitedKeywords = normalizeKeywords(builder.mKeywords);
         intentAction = builder.mIntentAction;
         packageName = builder.mPackageName;
         authority = builder.mAuthority;
@@ -145,7 +147,7 @@ public class IndexData {
     public static String normalizeJapaneseString(String input) {
         final String nohyphen = (input != null) ? input.replaceAll(HYPHEN, EMPTY) : EMPTY;
         final String normalized = Normalizer.normalize(nohyphen, Normalizer.Form.NFKD);
-        final StringBuffer sb = new StringBuffer();
+        final StringBuilder sb = new StringBuilder();
         final int length = normalized.length();
         for (int i = 0; i < length; i++) {
             char c = normalized.charAt(i);

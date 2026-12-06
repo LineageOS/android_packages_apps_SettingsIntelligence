@@ -241,7 +241,7 @@ public class DatabaseIndexingManager {
             values.put(DATA_SUMMARY_ON, dataRow.updatedSummaryOn);
             values.put(DATA_SUMMARY_ON_NORMALIZED, dataRow.normalizedSummaryOn);
             values.put(DATA_ENTRIES, dataRow.entries);
-            values.put(DATA_KEYWORDS, dataRow.spaceDelimitedKeywords);
+            values.put(DATA_KEYWORDS, dataRow.normalizedKeywords);
             values.put(DATA_PACKAGE, dataRow.packageName);
             values.put(DATA_AUTHORITY, dataRow.authority);
             values.put(CLASS_NAME, dataRow.className);
